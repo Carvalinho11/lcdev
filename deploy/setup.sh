@@ -39,17 +39,30 @@ fi
 # 2. Permissao de leitura para o Nginx
 chmod -R o+rX "${ROOT}"
 
-# 3. Bloco Nginx
-sed -e "s|__DOMAIN__|${DOMAIN}|g" -e "s|__ROOT__|${ROOT}|g" "${ROOT}/deploy/nginx.conf" > "${SITE}"
-ln -sf "${SITE}" /etc/nginx/sites-enabled/lcdev
-nginx -t
-systemctl reload nginx
-echo "OK: Nginx configurado"
+render() {
+  sed -e "s|__DOMAIN__|${DOMAIN}|g" -e "s|__ROOT__|${ROOT}|g" "$1" > "${SITE}"
+  ln -sf "${SITE}" /etc/nginx/sites-enabled/lcdev
+  nginx -t
+  systemctl reload nginx
+}
 
-# 4. HTTPS (certificado so deste subdominio; nao toca nos certificados do vertexpds)
 if ! command -v certbot >/dev/null 2>&1; then
-  echo "certbot nao encontrado. Instale com: apt install -y certbot python3-certbot-nginx"
+  echo "certbot nao encontrado. Instale com: apt install -y certbot"
   exit 1
 fi
-certbot --nginx -d "${DOMAIN}" --non-interactive --agree-tos -m "${EMAIL}" --redirect
+
+# 3. Certificado SO deste subdominio, via webroot.
+#    Nunca usar "certbot --nginx" aqui: ele instala o certificado no bloco
+#    curinga do vertexpds e quebra o HTTPS de todas as lojas.
+if [ ! -f "/etc/letsencrypt/live/${DOMAIN}/fullchain.pem" ]; then
+  render "${ROOT}/deploy/nginx-http.conf"
+  certbot certonly --webroot -w "${ROOT}" -d "${DOMAIN}" \
+    --non-interactive --agree-tos -m "${EMAIL}" \
+    --deploy-hook "systemctl reload nginx"
+else
+  echo "OK: certificado de ${DOMAIN} ja existe"
+fi
+
+# 4. Site final (HTTP -> HTTPS + bloco 443 proprio)
+render "${ROOT}/deploy/nginx.conf"
 echo "OK: https://${DOMAIN}"
