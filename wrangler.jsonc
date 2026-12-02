@@ -1,9 +1,7 @@
-// Cloudflare Workers (static assets): publica só o dist/ gerado por "npm run build".
-// O "name" precisa ser igual ao nome do projeto no painel da Cloudflare.
+// Cloudflare Pages: publica só o dist/ gerado por "npm run build".
+// Deploy: npm run deploy  ->  https://carvalhodev.pages.dev
 {
   "name": "carvalhodev",
-  "compatibility_date": "2026-11-01",
-  "assets": {
-    "directory": "./dist"
-  }
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-11-01"
 }
