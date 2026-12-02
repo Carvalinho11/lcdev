@@ -34,5 +34,11 @@ for (const file of VERSIONED) {
   if (html === before) throw new Error(`Referência a ${file} não encontrada no index.html`);
   console.log(`  ~ ${file}?v=${hash}`);
 }
+// Cloudflare Web Analytics: só na versão publicada (o localhost não conta visita)
+const ANALYTICS = `<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9228ff58892f417ba8aae638708d27d4"}'></script><!-- End Cloudflare Web Analytics -->`;
+if (!html.includes('</body>')) throw new Error('</body> não encontrado no index.html');
+html = html.replace('</body>', `${ANALYTICS}\n</body>`);
+console.log('  ~ Web Analytics');
+
 fs.writeFileSync(htmlPath, html);
 console.log('dist/ pronto');
