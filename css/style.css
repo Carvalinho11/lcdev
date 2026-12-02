@@ -1142,7 +1142,7 @@ html.menu-open, html.menu-open body { overflow: hidden; }
   .only-pointer { display: none; }
 }
 
-/* Caixa: adesivo "sem disco" e aviso no verso */
+/* Caixa: adesivo "sem disco" */
 .front__sticker {
   position: absolute; right: 12px; top: 112px; z-index: 2;
   width: 84px; height: 84px; border-radius: 50%;
@@ -1154,9 +1154,3 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 }
 .front__sticker .display { font-size: 17px; line-height: .9; }
 .front__sticker .mono { font-size: 7px; font-weight: 700; letter-spacing: .08em; text-transform: none; }
-.back__disclaimer {
-  margin: 0; padding: 6px 8px;
-  border: 1px solid rgba(255, 210, 58, .45);
-  font-size: 7.5px; line-height: 1.45; letter-spacing: .04em; text-transform: none;
-  color: #ffe9a8;
-}
