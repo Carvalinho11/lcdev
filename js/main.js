@@ -367,8 +367,10 @@
 
   /* ---------- Loop de animação: parallax, órbita e caixa ---------- */
   function initMotion(orbItems) {
-    var root = document.documentElement;
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Parallax só com mouse em tela grande (no celular não há cursor e pesa à toa)
+    var parallaxOn = window.matchMedia && matchMedia('(hover: hover) and (min-width: 761px)').matches;
+    var hero = document.getElementById('topo'); // variáveis no hero, não na página toda
     var stage = document.getElementById('orb-stage');
     var boxStage = document.getElementById('box-stage');
     var box = document.getElementById('box');
@@ -376,25 +378,30 @@
     var mx = 0, my = 0, tx = 0, ty = 0, pmx = 0, pmy = 0;
     var orbA = 0, orbB = 0.3;
     var ang = -28, tilt = -8, drag = null;
-    var orbVisible = true, boxVisible = true;
+    var heroVisible = true, orbVisible = false, boxVisible = false;
 
-    window.addEventListener('pointermove', function (e) {
-      if (e.pointerType === 'touch') return; // no toque, sem parallax
-      var w = window.innerWidth || 1, h = window.innerHeight || 1;
-      tx = Math.max(-1, Math.min(1, (e.clientX / w) * 2 - 1));
-      ty = Math.max(-1, Math.min(1, (e.clientY / h) * 2 - 1));
-    }, { passive: true });
+    if (parallaxOn) {
+      window.addEventListener('pointermove', function (e) {
+        var w = window.innerWidth || 1, h = window.innerHeight || 1;
+        tx = Math.max(-1, Math.min(1, (e.clientX / w) * 2 - 1));
+        ty = Math.max(-1, Math.min(1, (e.clientY / h) * 2 - 1));
+      }, { passive: true });
+    }
 
-    // Só calcula o que está na tela
+    // Só anima o que está na tela
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
+          if (en.target === hero) heroVisible = en.isIntersecting;
           if (en.target === stage) orbVisible = en.isIntersecting;
           if (en.target === boxStage) boxVisible = en.isIntersecting;
         });
-      });
+      }, { rootMargin: '100px 0px' });
+      if (hero) io.observe(hero);
       if (stage) io.observe(stage);
       if (boxStage) io.observe(boxStage);
+    } else {
+      orbVisible = boxVisible = true;
     }
 
     // Arrastar a caixa
@@ -431,10 +438,11 @@
         var z2 = y0 * sb + z1 * cb;
         var d = (z2 + 1) / 2;
         var it = orbItems[i];
-        it.style.transform = 'translate(-50%, -50%) translate(' + (x1 * R).toFixed(1) + 'px, ' + (y2 * R).toFixed(1) + 'px) scale(' + (0.55 + d * 0.6).toFixed(3) + ')';
+        // só transform + opacity: ficam na GPU (sem filter: blur por quadro)
+        it.style.transform = 'translate3d(-50%, -50%, 0) translate3d(' + (x1 * R).toFixed(1) + 'px, ' + (y2 * R).toFixed(1) + 'px, 0) scale(' + (0.55 + d * 0.6).toFixed(3) + ')';
         it.style.opacity = (0.22 + d * 0.78).toFixed(3);
-        it.style.zIndex = String(Math.round(d * 100));
-        it.style.filter = d < 0.35 ? 'blur(1.5px)' : 'none';
+        var z = String(Math.round(d * 100));
+        if (it.style.zIndex !== z) it.style.zIndex = z;
       }
     }
 
@@ -447,9 +455,9 @@
     function frame() {
       mx += (tx - mx) * 0.06;
       my += (ty - my) * 0.06;
-      if (Math.abs(mx - pmx) > 0.0005 || Math.abs(my - pmy) > 0.0005) {
-        root.style.setProperty('--mx', mx.toFixed(4));
-        root.style.setProperty('--my', my.toFixed(4));
+      if (parallaxOn && heroVisible && hero && (Math.abs(mx - pmx) > 0.001 || Math.abs(my - pmy) > 0.001)) {
+        hero.style.setProperty('--mx', mx.toFixed(3));
+        hero.style.setProperty('--my', my.toFixed(3));
         pmx = mx; pmy = my;
       }
       if (orbVisible) {
