@@ -1,0 +1,9 @@
+// Cloudflare Workers (static assets): publica só o dist/ gerado por "npm run build".
+// O "name" precisa ser igual ao nome do projeto no painel da Cloudflare.
+{
+  "name": "carvalhodev",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
