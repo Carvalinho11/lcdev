@@ -12,7 +12,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ff8a3d'/%3E%3Ctext x='32' y='46' font-family='Impact,sans-serif' font-size='36' text-anchor='middle' fill='%2314060c'%3ELC%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Yellowtail&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script>
     // Intro "LC" em toda visita: trava a página até terminar de carregar
@@ -39,12 +39,12 @@
 
   <div class="sky par-sky" aria-hidden="true">
     <div class="sky__grad"></div>
-    <div class="sky__stars"></div>
-    <div class="cloud cloud--1"></div>
-    <div class="cloud cloud--2"></div>
-    <div class="cloud cloud--3"></div>
-    <div class="sun"></div>
-    <div class="skyline">
+    <div class="sky__stars pl-stars"></div>
+    <div class="cloud cloud--1 pl-cloud"></div>
+    <div class="cloud cloud--2 pl-cloud2"></div>
+    <div class="cloud cloud--3 pl-cloud"></div>
+    <div class="sun pl-sun"></div>
+    <div class="skyline pl-city">
       <span style="flex: 0 0 3%; height: 46px"></span>
       <span style="flex: 0 0 2%; height: 86px"></span>
       <span style="flex: 0 0 4%; height: 62px"></span>
@@ -72,10 +72,10 @@
       <g fill="#16041f"><path d="M150 620 C 158 480, 156 340, 170 190 L 184 192 C 172 340, 174 480, 176 620 Z"></path><path d="M177 182 C 230 140, 290 160, 312 236 C 276 192, 232 182, 177 190 Z"></path><path d="M177 182 C 214 110, 272 94, 306 118 C 258 114, 218 132, 179 188 Z"></path><path d="M177 182 C 172 112, 194 58, 238 36 C 210 80, 194 124, 183 186 Z"></path><path d="M177 182 C 130 112, 78 96, 34 116 C 86 112, 128 132, 173 188 Z"></path><path d="M177 182 C 120 152, 58 166, 24 244 C 66 192, 118 182, 173 190 Z"></path><path d="M177 182 C 108 180, 64 226, 64 310 C 90 240, 128 204, 175 192 Z"></path><path d="M179 182 C 246 186, 282 238, 276 318 C 256 246, 220 208, 181 192 Z"></path><circle cx="170" cy="196" r="9"></circle><circle cx="186" cy="198" r="8"></circle><circle cx="178" cy="206" r="8"></circle></g>
     </symbol>
   </svg>
-  <div class="palm palm--left par-palm" aria-hidden="true">
+  <div class="palm palm--left par-palm pl-palm-l" aria-hidden="true">
     <svg viewBox="0 0 320 620"><use href="#palm"></use></svg>
   </div>
-  <div class="palm palm--right par-palm" aria-hidden="true">
+  <div class="palm palm--right par-palm pl-palm-r" aria-hidden="true">
     <div class="flip"><svg viewBox="0 0 320 620"><use href="#palm"></use></svg></div>
   </div>
   <svg class="grain" aria-hidden="true"><filter id="grainM"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#grainM)"></rect></svg>
@@ -89,6 +89,7 @@
     <nav aria-label="Seções" class="mono site-nav">
       <a href="#perfil">Perfil</a>
       <a href="#arsenal">Arsenal</a>
+      <a href="#cerebro">Cérebro</a>
       <a href="#missoes">Missões</a>
       <a href="#campanha">Campanha</a>
       <a href="#conquistas">Conquistas</a>
@@ -100,7 +101,7 @@
   </header>
 
   <div class="hero__body">
-    <div class="hero__copy">
+    <div class="hero__copy pl-title">
       <p class="mono hero__eyebrow rise"><span class="diamond"></span>Player 01 · Selecionado</p>
       <h1 class="display hero__title rise d1"><span>Lucas</span><span>Carvalho</span></h1>
       <p class="hero__lead rise d2">Desenvolvedor de software com experiência em liderança técnica. Transformo requisitos em produtos Web e Mobile — e sei conduzir o squad até a linha de chegada.</p>
@@ -110,7 +111,7 @@
       </div>
     </div>
 
-    <aside class="hud-panel rise d2" aria-label="Status do jogador">
+    <aside class="hud-panel rise d2 pl-hud" aria-label="Status do jogador">
       <span class="corner corner--tl" aria-hidden="true"></span>
       <span class="corner corner--tr" aria-hidden="true"></span>
       <span class="corner corner--bl" aria-hidden="true"></span>
@@ -132,6 +133,20 @@
   </div>
 
   <p class="mono hero__scroll blink">Role para iniciar a campanha</p>
+
+  <div class="hud-radar" aria-hidden="true">
+    <div class="hud-radar__screen">
+      <div class="hud-radar__grid"></div>
+      <div class="hud-radar__road" style="left: 18px; top: 60px; width: 110px; height: 6px; transform: rotate(-20deg)"></div>
+      <div class="hud-radar__road" style="left: 70px; top: 10px; width: 6px; height: 130px; opacity: .78"></div>
+      <div class="radar-sweep"></div>
+      <span class="blip" style="left: 34px; top: 40px; background: #ffb03a"></span>
+      <span class="blip" style="left: 104px; top: 92px; background: #ff2e88; animation-delay: .5s"></span>
+      <span class="blip" style="left: 92px; top: 30px; width: 8px; height: 8px; background: #5be6ff; animation-delay: .9s"></span>
+      <svg width="20" height="20" viewBox="0 0 24 24" style="position: absolute; left: 65px; top: 65px"><path d="M12 2l7 19-7-4-7 4z" fill="#fff4e6"></path></svg>
+    </div>
+    <span class="mono hud-radar__label">Curitiba, PR</span>
+  </div>
 </section>
 
 <!-- ============ TICKER ============ -->
@@ -233,42 +248,128 @@
   </div>
 </section>
 
-<!-- ============ 03 MISSOES ============ -->
+<!-- ============ 03 CEREBRO ============ -->
+<section id="cerebro" class="section brain">
+  <div class="container">
+    <div class="section-head section-head--tight">
+      <div class="section-head__titles">
+        <p class="mono section-head__kicker">03 / Cérebro</p>
+        <h2 class="display">O cérebro da <span class="hl">operação</span></h2>
+      </div>
+      <p class="section-head__desc">Cada ponto em órbita é uma ferramenta do meu dia a dia. Mova o mouse para controlar a rotação.</p>
+    </div>
+    <div class="brain__wrap">
+      <div class="orb-stage" id="orb-stage" role="img" aria-label="Ferramentas em órbita: PHP, API REST, Laravel, Vue.js, PostgreSQL, Inertia.js, JavaScript, Code review, React, Angular, Liderança técnica, Ionic, Git, Ágil e Nginx">
+        <div class="orb-ring ring1" aria-hidden="true"></div>
+        <div class="orb-ring ring2" aria-hidden="true"></div>
+        <div class="orb-ring ring3" aria-hidden="true"></div>
+        <div class="orb-core" aria-hidden="true"><span class="display">LC</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 CAIXA ============ -->
+<section id="caixa" class="section section--alt section--striped">
+  <div class="container">
+    <div class="section-head section-head--tight">
+      <div class="section-head__titles">
+        <p class="mono section-head__kicker">04 / Edição de colecionador</p>
+        <h2 class="display">A caixa <span class="hl">do jogo</span></h2>
+      </div>
+      <p class="section-head__desc">Arraste para girar. Frente, lombada e verso: tudo o que vem no pacote quando você me chama pro time.</p>
+    </div>
+    <div class="box-wrap">
+      <div class="box-stage" id="box-stage">
+        <div class="box-shadow" aria-hidden="true"></div>
+        <div class="box-scale">
+          <div class="box" id="box">
+            <!-- Frente -->
+            <div class="face face--front" role="img" aria-label="Capa da caixa: Lucas Carvalho, Desenvolvedor full stack, Edição 2026">
+              <div class="front__top">
+                <span class="front__logo"><span class="display">LC</span></span>
+                <span class="mono">Edição 2026</span>
+              </div>
+              <div class="front__art">
+                <div class="front__sun"></div>
+                <div class="front__photo"><img src="assets/img/lucas.png" alt="" width="124" height="124"></div>
+                <div class="front__fade"></div>
+              </div>
+              <div class="front__bottom">
+                <span class="display ext1 front__title">Lucas<br><span class="ext2">Carvalho</span></span>
+                <div class="front__meta">
+                  <span class="front__rating"><span class="display rating">L</span><span class="mono">Livre para<br>todos os times</span></span>
+                  <span class="mono front__genre">Full stack</span>
+                </div>
+              </div>
+            </div>
+            <!-- Verso -->
+            <div class="face face--back">
+              <span class="script back__kicker">Prepare-se para</span>
+              <span class="display back__title">Código que entrega resultado</span>
+              <ul class="back__list">
+                <li><span>▸</span>Campanha desde 2022 em PHP, Laravel e Vue.js</li>
+                <li><span>▸</span>Modo líder técnico desbloqueado</li>
+                <li><span>▸</span>Multiplayer com times multidisciplinares</li>
+                <li><span>▸</span>Compatível com Web e Mobile</li>
+              </ul>
+              <div class="back__shots">
+                <div style="background: linear-gradient(160deg, #ff8a3d, #ff2e88)"><span class="display">Back</span></div>
+                <div style="background: linear-gradient(160deg, #5be6ff, #3a8fd1)"><span class="display">Front</span></div>
+                <div style="background: linear-gradient(160deg, #ffd27a, #ff8a3d)"><span class="display">Mobile</span></div>
+              </div>
+              <div class="back__foot">
+                <div class="back__code">
+                  <div class="barcode"></div>
+                  <span class="mono">LC-2026-CWB</span>
+                </div>
+                <span class="mono back__addr">Curitiba, PR<br>Lucas Carvalho</span>
+              </div>
+            </div>
+            <!-- Lombada -->
+            <div class="face face--spine">
+              <span class="display">LC</span>
+              <span class="display spine__title">Lucas Carvalho · Portfólio</span>
+              <span class="display rating rating--sm">L</span>
+            </div>
+            <div class="face face--edge"></div>
+            <div class="face face--top"></div>
+            <div class="face face--bottom"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 MISSOES ============ -->
 <section id="missoes" class="section">
   <div class="container">
     <div class="section-head">
       <div class="section-head__titles">
-        <p class="mono section-head__kicker">03 / Missões</p>
+        <p class="mono section-head__kicker">05 / Missões</p>
         <h2 class="display">Registro de missões</h2>
       </div>
       <p class="section-head__desc">Projetos que passaram pelo meu controle — do briefing ao deploy.</p>
     </div>
 
     <article class="mission">
-      <div class="mission__map">
-        <svg viewBox="0 0 400 300" role="img" aria-label="Mini-mapa ilustrativo com rota de entrega" preserveAspectRatio="xMidYMid slice">
-          <rect width="400" height="300" fill="#140d26"></rect>
-          <g fill="#21173b">
-            <rect x="20" y="20" width="90" height="60" rx="4"></rect>
-            <rect x="130" y="20" width="110" height="60" rx="4"></rect>
-            <rect x="260" y="20" width="120" height="60" rx="4"></rect>
-            <rect x="20" y="100" width="90" height="80" rx="4"></rect>
-            <rect x="130" y="100" width="50" height="80" rx="4"></rect>
-            <rect x="200" y="100" width="180" height="80" rx="4"></rect>
-            <rect x="20" y="200" width="80" height="80" rx="4"></rect>
-            <rect x="130" y="200" width="150" height="80" rx="4"></rect>
-            <rect x="300" y="200" width="80" height="80" rx="4"></rect>
-          </g>
-          <path class="route" d="M115 268 V190 H190 V90 H250 V30" fill="none" stroke="#ffb03a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"></path>
-          <rect x="103" y="256" width="24" height="24" rx="3" fill="#ffb03a"></rect>
-          <circle class="ping" cx="250" cy="30" r="10" fill="#ff3d7f"></circle>
-          <circle cx="250" cy="30" r="10" fill="#ff3d7f"></circle>
-          <circle cx="250" cy="30" r="4" fill="#fff6ee"></circle>
-          <circle cx="290" cy="240" r="7" fill="none" stroke="#ff7aa8" stroke-width="2"></circle>
-          <circle cx="60" cy="190" r="7" fill="none" stroke="#ff7aa8" stroke-width="2"></circle>
-          <circle cx="390" cy="90" r="7" fill="none" stroke="#ff7aa8" stroke-width="2"></circle>
-        </svg>
-        <span class="mono mission__map-tag">Mapa · Rotas de entrega</span>
+      <div class="mission__map iso-wrap">
+        <div class="iso-scale">
+          <div class="iso" id="iso-city" role="img" aria-label="Cidade isométrica com uma loja, um cliente e um entregador percorrendo a rota">
+            <svg width="420" height="420" viewBox="0 0 420 420" aria-hidden="true">
+              <path d="M 70 385 V 280 H 210 V 140 H 350 V 35" fill="none" stroke="rgba(255,176,58,0.35)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path class="route" d="M 70 385 V 280 H 210 V 140 H 350 V 35" fill="none" stroke="#ffd27a" stroke-width="3" stroke-dasharray="9 9" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <div class="courier"></div>
+          </div>
+        </div>
+        <span class="mono iso-tag">Rota ao vivo</span>
+        <div class="mono iso-legend">
+          <span><i style="background: #ffb03a"></i>Loja</span>
+          <span><i style="background: #ff2e88"></i>Cliente</span>
+          <span><i style="background: #ffd27a; border-radius: 50%"></i>Motoboy</span>
+        </div>
       </div>
       <div class="mission__body">
         <div class="mono badges">
@@ -315,7 +416,7 @@
   <div class="container">
     <div class="section-head section-head--flush">
       <div class="section-head__titles">
-        <p class="mono section-head__kicker">04 / Modo história</p>
+        <p class="mono section-head__kicker">06 / Modo história</p>
         <h2 class="display">Campanha</h2>
       </div>
       <p class="section-head__desc">Os capítulos da carreira até aqui. O próximo ainda está sendo escrito.</p>
@@ -376,7 +477,7 @@
   <div class="container">
     <div class="section-head">
       <div class="section-head__titles">
-        <p class="mono section-head__kicker">05 / Troféus</p>
+        <p class="mono section-head__kicker">07 / Troféus</p>
         <h2 class="display">Conquistas</h2>
       </div>
       <p class="section-head__desc">Desbloqueadas ao longo da campanha.</p>
@@ -394,9 +495,12 @@
     <div class="contact__fade"></div>
   </div>
   <div class="contact__body">
-    <p class="mono section-head__kicker">06 / Multiplayer</p>
-    <h2 class="display">Pronto pro <span>co-op?</span></h2>
-    <p class="contact__lead">Quer montar um squad, tirar um projeto do papel ou trocar ideia sobre tecnologia? Me chama no lobby.</p>
+    <p class="mono section-head__kicker">08 / Multiplayer</p>
+    <h2 class="contact__title">
+      <span class="script contact__script">Junte-se à</span>
+      <span class="display ext2 contact__crew">Crew</span>
+    </h2>
+    <p class="contact__lead">Quer montar um squad, tirar um projeto do papel ou trocar ideia sobre tecnologia? Bora jogar junto.</p>
     <div class="contact__ctas">
       <a href="https://br.linkedin.com/in/lucas-carvalho-dos-santos-29316026a" target="_blank" rel="noopener" class="btn btn-primary">LinkedIn<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
       <a href="mailto:santoslucascarvalho11@gmail.com" class="btn btn-ghost btn-email">santoslucascarvalho11@gmail.com</a>
@@ -417,11 +521,13 @@
   <nav class="menu-nav" aria-label="Menu">
     <a href="#perfil" class="pm pm-link" style="animation-delay: .05s"><span class="mono">01</span><span class="display">Perfil</span></a>
     <a href="#arsenal" class="pm pm-link" style="animation-delay: .1s"><span class="mono">02</span><span class="display">Arsenal</span></a>
-    <a href="#missoes" class="pm pm-link" style="animation-delay: .15s"><span class="mono">03</span><span class="display">Missões</span></a>
-    <a href="#campanha" class="pm pm-link" style="animation-delay: .2s"><span class="mono">04</span><span class="display">Campanha</span></a>
-    <a href="#conquistas" class="pm pm-link" style="animation-delay: .25s"><span class="mono">05</span><span class="display">Conquistas</span></a>
+    <a href="#cerebro" class="pm pm-link" style="animation-delay: .15s"><span class="mono">03</span><span class="display">Cérebro</span></a>
+    <a href="#caixa" class="pm pm-link" style="animation-delay: .2s"><span class="mono">04</span><span class="display">A caixa</span></a>
+    <a href="#missoes" class="pm pm-link" style="animation-delay: .25s"><span class="mono">05</span><span class="display">Missões</span></a>
+    <a href="#campanha" class="pm pm-link" style="animation-delay: .3s"><span class="mono">06</span><span class="display">Campanha</span></a>
+    <a href="#conquistas" class="pm pm-link" style="animation-delay: .35s"><span class="mono">07</span><span class="display">Conquistas</span></a>
   </nav>
-  <div class="pm menu-panel__foot" style="animation-delay: .32s">
+  <div class="pm menu-panel__foot" style="animation-delay: .42s">
     <a href="#contato" class="btn btn-primary">Entrar no lobby</a>
     <span class="mono">Toque fora? Não. Escolha uma fase.</span>
   </div>

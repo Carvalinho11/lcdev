@@ -305,13 +305,172 @@
       }
     });
     // Se a tela crescer além do breakpoint, fecha o menu
-    var mq = window.matchMedia('(min-width: 901px)');
+    var mq = window.matchMedia('(min-width: 1025px)');
     var onMq = function (e) { if (e.matches) close(false); };
     if (mq.addEventListener) mq.addEventListener('change', onMq); else mq.addListener(onMq);
   }
 
+  /* ---------- Cidade isométrica (Missões) ---------- */
+  function buildCity() {
+    var city = document.getElementById('iso-city');
+    if (!city) return;
+    var courier = city.querySelector('.courier');
+    for (var r = 0; r < 6; r++) {
+      for (var c = 0; c < 6; c++) {
+        if ((c === 2 && r === 2) || (c === 3 && r === 4) || (c === 4 && r === 3)) continue; // praças
+        var kind = '';
+        var h = 28 + ((c * 37 + r * 53) % 7) * 17;
+        if (c === 0 && r === 5) { kind = 'store'; h = 44; }
+        if (c === 5 && r === 0) { kind = 'dest'; h = 120; }
+        var b = el('div', 'ib' + (kind ? ' ' + kind : ''));
+        b.style.left = (c * 70 + 8) + 'px';
+        b.style.top = (r * 70 + 8) + 'px';
+        b.style.setProperty('--h', h + 'px');
+        b.appendChild(el('div', 'fr'));
+        b.appendChild(el('div', 'lf'));
+        b.appendChild(el('div', 'tp'));
+        city.insertBefore(b, courier);
+      }
+    }
+  }
+
+  /* ---------- Itens em órbita (Cérebro) ---------- */
+  var orbRaw = [
+    ['PHP', 'php'], ['API REST'], ['Laravel', 'laravel'], ['Vue.js', 'vue'], ['PostgreSQL'],
+    ['Inertia.js', 'inertia'], ['JavaScript', 'javascript'], ['Code review'], ['React', 'react'], ['Angular', 'angular'],
+    ['Liderança técnica'], ['Ionic', 'ionic'], ['Git', 'git'], ['Ágil'], ['Nginx', 'nginx']
+  ];
+  function buildOrb() {
+    var stage = document.getElementById('orb-stage');
+    if (!stage) return [];
+    return orbRaw.map(function (o) {
+      var item = el('div', 'orb-item');
+      item.setAttribute('aria-hidden', 'true');
+      if (o[1]) {
+        var chip = el('div', 'orb-chip');
+        var logo = el('span', 'orb-chip__logo');
+        var img = el('img');
+        img.src = LOGO + o[1] + '.svg';
+        img.alt = '';
+        img.width = 24; img.height = 24;
+        logo.appendChild(img);
+        chip.appendChild(logo);
+        chip.appendChild(el('span', null, o[0]));
+        item.appendChild(chip);
+      } else {
+        item.appendChild(el('span', 'mono orb-tag', o[0]));
+      }
+      stage.appendChild(item);
+      return item;
+    });
+  }
+
+  /* ---------- Loop de animação: parallax, órbita e caixa ---------- */
+  function initMotion(orbItems) {
+    var root = document.documentElement;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var stage = document.getElementById('orb-stage');
+    var boxStage = document.getElementById('box-stage');
+    var box = document.getElementById('box');
+
+    var mx = 0, my = 0, tx = 0, ty = 0, pmx = 0, pmy = 0;
+    var orbA = 0, orbB = 0.3;
+    var ang = -28, tilt = -8, drag = null;
+    var orbVisible = true, boxVisible = true;
+
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return; // no toque, sem parallax
+      var w = window.innerWidth || 1, h = window.innerHeight || 1;
+      tx = Math.max(-1, Math.min(1, (e.clientX / w) * 2 - 1));
+      ty = Math.max(-1, Math.min(1, (e.clientY / h) * 2 - 1));
+    }, { passive: true });
+
+    // Só calcula o que está na tela
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.target === stage) orbVisible = en.isIntersecting;
+          if (en.target === boxStage) boxVisible = en.isIntersecting;
+        });
+      });
+      if (stage) io.observe(stage);
+      if (boxStage) io.observe(boxStage);
+    }
+
+    // Arrastar a caixa
+    if (boxStage && box) {
+      boxStage.addEventListener('pointerdown', function (e) {
+        try { boxStage.setPointerCapture(e.pointerId); } catch (err) {}
+        drag = { x: e.clientX, y: e.clientY, a: ang, b: tilt };
+      });
+      boxStage.addEventListener('pointermove', function (e) {
+        if (!drag) return;
+        ang = drag.a + (e.clientX - drag.x) * 0.5;
+        tilt = Math.max(-35, Math.min(25, drag.b - (e.clientY - drag.y) * 0.25));
+        if (reduce) box.style.transform = 'rotateX(' + tilt.toFixed(2) + 'deg) rotateY(' + ang.toFixed(2) + 'deg)';
+      });
+      var end = function () { drag = null; };
+      boxStage.addEventListener('pointerup', end);
+      boxStage.addEventListener('pointercancel', end);
+    }
+
+    function placeOrbs() {
+      if (!stage || !orbItems.length) return;
+      var R = stage.clientWidth * 0.4;
+      var N = orbItems.length;
+      var ca = Math.cos(orbA), sa = Math.sin(orbA), cb = Math.cos(orbB), sb = Math.sin(orbB);
+      for (var i = 0; i < N; i++) {
+        // distribuição em espiral (Fibonacci) numa esfera
+        var y0 = 1 - ((i + 0.5) / N) * 2;
+        var rr = Math.sqrt(Math.max(0, 1 - y0 * y0));
+        var ph = i * 2.39996;
+        var x = Math.cos(ph) * rr, z = Math.sin(ph) * rr;
+        var x1 = x * ca + z * sa;
+        var z1 = -x * sa + z * ca;
+        var y2 = y0 * cb - z1 * sb;
+        var z2 = y0 * sb + z1 * cb;
+        var d = (z2 + 1) / 2;
+        var it = orbItems[i];
+        it.style.transform = 'translate(-50%, -50%) translate(' + (x1 * R).toFixed(1) + 'px, ' + (y2 * R).toFixed(1) + 'px) scale(' + (0.55 + d * 0.6).toFixed(3) + ')';
+        it.style.opacity = (0.22 + d * 0.78).toFixed(3);
+        it.style.zIndex = String(Math.round(d * 100));
+        it.style.filter = d < 0.35 ? 'blur(1.5px)' : 'none';
+      }
+    }
+
+    if (reduce) { // sem movimento: posiciona uma vez e para
+      placeOrbs();
+      window.addEventListener('resize', placeOrbs);
+      return;
+    }
+
+    function frame() {
+      mx += (tx - mx) * 0.06;
+      my += (ty - my) * 0.06;
+      if (Math.abs(mx - pmx) > 0.0005 || Math.abs(my - pmy) > 0.0005) {
+        root.style.setProperty('--mx', mx.toFixed(4));
+        root.style.setProperty('--my', my.toFixed(4));
+        pmx = mx; pmy = my;
+      }
+      if (orbVisible) {
+        orbA += 0.004 + mx * 0.01;
+        orbB = 0.3 + my * 0.4;
+        placeOrbs();
+      }
+      if (box && boxVisible) {
+        if (!drag) ang += 0.2;
+        box.style.transform = 'rotateX(' + tilt.toFixed(2) + 'deg) rotateY(' + ang.toFixed(2) + 'deg)';
+      }
+      requestAnimationFrame(frame);
+    }
+    placeOrbs();
+    requestAnimationFrame(frame);
+  }
+
   initIntro();
   initMenu();
+  buildCity();
+  initMotion(buildOrb());
   buildTicker();
   buildTabs();
   select('backend');
