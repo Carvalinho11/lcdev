@@ -861,30 +861,66 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 .pl-title  { transform: perspective(1100px) rotateX(calc(var(--my, 0) * 5deg)) rotateY(calc(var(--mx, 0) * -7deg)); transform-style: preserve-3d; }
 .pl-hud    { translate: calc(var(--mx, 0) * 12px) calc(var(--my, 0) * 8px); }
 
-/* ---------- Radar ---------- */
-.hud-radar {
-  position: absolute; z-index: 6; right: var(--gutter); bottom: 90px;
+/* ---------- Minimapa (canto do topo) ---------- */
+.minimap {
+  position: absolute; z-index: 6; right: var(--gutter); bottom: 84px;
   display: flex; flex-direction: column; align-items: center; gap: 10px;
 }
-.hud-radar__screen {
-  position: relative; width: 150px; height: 150px; border-radius: 50%; overflow: hidden;
-  background: radial-gradient(circle, rgba(40, 10, 60, .85), rgba(11, 3, 18, .9));
-  border: 3px solid rgba(255, 244, 230, .85);
-  box-shadow: 0 0 0 4px rgba(11, 3, 18, .6), 0 10px 30px rgba(0, 0, 0, .5);
+.minimap__frame {
+  position: relative; width: 230px; height: 190px;
+  border-radius: 26px; overflow: hidden;
+  background: #4a3a5e;
+  border: 2px solid rgba(255, 244, 230, .75);
+  box-shadow: 0 0 0 4px rgba(11, 3, 18, .45), 0 18px 40px rgba(0, 0, 0, .5);
 }
-.hud-radar__grid {
-  position: absolute; inset: 0;
-  background-image: linear-gradient(rgba(255, 255, 255, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .08) 1px, transparent 1px);
-  background-size: 25px 25px;
+.minimap__world { position: absolute; inset: 0; perspective: 260px; perspective-origin: 50% 0%; }
+/* Plano do mapa deitado em perspectiva; "esterça" de leve para dar vida */
+.minimap__plane {
+  position: absolute; left: -30%; width: 160%; bottom: -8%; height: 250%;
+  transform-origin: 50% 100%;
+  transform: rotateX(52deg) rotateZ(0deg);
+  animation: steer 9s ease-in-out infinite alternate;
+  will-change: transform;
 }
-.hud-radar__road { position: absolute; background: rgba(255, 120, 180, .45); }
-.radar-sweep {
-  position: absolute; inset: 0; border-radius: 50%;
-  background: conic-gradient(from 0deg, rgba(255, 176, 58, .55), rgba(255, 176, 58, 0) 70deg, transparent 360deg);
-  animation: spin 3.2s linear infinite;
+.minimap__plane svg { display: block; width: 100%; height: 100%; }
+.minimap__route-glow { fill: none; stroke: rgba(255, 77, 157, .35); stroke-width: 22; stroke-linecap: round; stroke-linejoin: round; }
+.minimap__route { fill: none; stroke: #ff5ca8; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+.minimap__route-flow {
+  fill: none; stroke: rgba(255, 230, 242, .8); stroke-width: 3; stroke-linecap: round;
+  stroke-dasharray: 6 22; animation: routeFlow 1.4s linear infinite;
 }
-.blip { position: absolute; width: 10px; height: 10px; border-radius: 50%; animation: blip 1.6s ease-in-out infinite alternate; }
-.hud-radar__label { font-size: 10px; color: #e9dcf2; text-shadow: 0 1px 8px #000; }
+/* Névoa no alto e base escurecida, como profundidade */
+.minimap__fog {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(36, 18, 52, .55) 0%, rgba(36, 18, 52, 0) 30%),
+    linear-gradient(0deg, rgba(20, 8, 30, .45) 0%, rgba(20, 8, 30, 0) 28%);
+}
+.minimap__dest {
+  position: absolute; left: 58%; top: -2px; width: 22px; height: 22px; margin-left: -11px;
+  border-radius: 50%; background: #ff5ca8; border: 2px solid #1a0a24;
+  box-shadow: 0 0 0 3px rgba(255, 92, 168, .35), 0 0 16px rgba(255, 92, 168, .8);
+}
+.minimap__dist {
+  position: absolute; left: 16px; top: 16px;
+  font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: none;
+  color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .7);
+}
+.minimap__north {
+  position: absolute; left: -1px; top: 62%;
+  width: 24px; height: 24px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #14060c; color: #fff; font: 700 11px/1 var(--font-body);
+  box-shadow: 0 0 0 2px rgba(255, 244, 230, .75);
+}
+.minimap__player {
+  position: absolute; left: 50%; bottom: 14px; width: 30px; height: 30px; margin-left: -15px;
+  border-radius: 50%; display: grid; place-items: center;
+  background: #14060c; box-shadow: 0 0 0 2px rgba(255, 255, 255, .9), 0 4px 10px rgba(0, 0, 0, .5);
+}
+.minimap__label { font-size: 10px; color: #e9dcf2; text-shadow: 0 1px 8px #000; }
+@keyframes steer { from { transform: rotateX(52deg) rotateZ(-3deg); } to { transform: rotateX(52deg) rotateZ(3deg); } }
+@keyframes routeFlow { to { stroke-dashoffset: -28; } }
 
 /* ---------- 03 Cérebro ---------- */
 .brain { position: relative; overflow: hidden; background: radial-gradient(ellipse 60% 55% at 50% 62%, #2d0c45 0%, var(--bg) 70%); }
@@ -1061,7 +1097,7 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 @keyframes ringC { from { transform: translate(-50%, -50%) rotateX(60deg) rotateY(40deg) rotateZ(0deg); } to { transform: translate(-50%, -50%) rotateX(60deg) rotateY(40deg) rotateZ(360deg); } }
 @keyframes ride { from { offset-distance: 0%; } to { offset-distance: 100%; } }
 
-@media (max-width: 1100px) { .hud-radar { display: none; } }
+@media (max-width: 1100px) { .minimap { display: none; } }
 @media (max-width: 760px) {
   .box-stage { height: 520px; }
   .box-scale { transform: scale(.82); }
@@ -1081,7 +1117,7 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 /* =========================================================
    Performance
    ========================================================= */
-.sun, .sky__grad, .palm svg, .ticker__track, .radar-sweep { will-change: transform; }
+.sun, .sky__grad, .palm svg, .ticker__track { will-change: transform; }
 /* Seções fora da tela não são renderizadas até chegar perto */
 #perfil, #arsenal, #campanha, #conquistas { content-visibility: auto; contain-intrinsic-size: auto 1200px; }
 
