@@ -219,11 +219,15 @@ html.is-loading, html.is-loading body { overflow: hidden; height: 100%; }
 }
 .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text); }
 .brand:hover { color: var(--text); }
+/* Mesmo selo do loading e do favicon */
 .brand__mark {
-  width: 40px; height: 40px; display: grid; place-items: center;
-  border: 2px solid var(--amber); transform: rotate(45deg);
+  width: 40px; height: 40px; flex: none;
+  display: grid; place-items: center;
+  border-radius: 7px;
+  background: linear-gradient(160deg, #ffd27a 0%, #ff8a3d 55%, #ff2e88 100%);
+  box-shadow: 0 0 18px rgba(255, 90, 100, .35);
 }
-.brand__mark span { transform: rotate(-45deg); font-size: 15px; color: var(--amber); }
+.brand__mark span { font-size: 22px; line-height: 1; color: var(--ink); transform: translateY(1px); }
 .brand__name { font-size: 12px; font-weight: 700; }
 .site-nav { display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 12px; }
 .site-nav a { color: var(--text); text-decoration: none; opacity: .86; }
