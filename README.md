@@ -17,7 +17,17 @@ npm start
 # http://localhost:5173  (outra porta: PORT=8080 npm start)
 ```
 
-## Publicar na VPS (mesma do vertexpds, site separado)
+## Publicar no Cloudflare Pages (principal)
+
+Conectado ao GitHub: cada `git push` na `main` publica sozinho.
+
+- Build command: `npm run build`
+- Build output directory: `dist`
+
+O `dist/` contém só os arquivos do site (`index.html`, `css/`, `js/`, `assets/`, `_headers`).
+Os cabeçalhos de cache e segurança ficam em `_headers`.
+
+## Publicar na VPS (alternativa, mesma do vertexpds, site separado)
 
 O portfólio roda como um site Nginx próprio, só com arquivos estáticos.
 Não passa pelo Laravel nem altera a configuração do vertexpds.
