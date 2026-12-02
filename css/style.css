@@ -1096,3 +1096,8 @@ html.menu-open, html.menu-open body { overflow: hidden; }
   .grain { display: none; }
   .cloud--3 { display: none; }
 }
+
+/* Dicas de mouse/teclado: só em aparelhos com cursor */
+@media (hover: none), (pointer: coarse) {
+  .only-pointer { display: none; }
+}
