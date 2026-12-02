@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucas Carvalho — Portfólio</title>
+  <meta name="description" content="Lucas Carvalho dos Santos — desenvolvedor de software full stack (Web &amp; Mobile) com experiência em liderança técnica.">
+  <meta name="theme-color" content="#0b0814">
+  <meta property="og:title" content="Lucas Carvalho — Portfólio">
+  <meta property="og:description" content="Desenvolvedor de software full stack com experiência em liderança técnica.">
+  <meta property="og:image" content="assets/img/lucas.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ff8a3d'/%3E%3Ctext x='32' y='46' font-family='Impact,sans-serif' font-size='36' text-anchor='middle' fill='%2314060c'%3ELC%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Intro "LC" em toda visita: trava a página até terminar de carregar
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      root.classList.add(reduce ? 'is-ready' : 'is-loading');
+    })();
+  </script>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<section id="topo" class="hero">
+  <div class="intro" id="intro" role="status" aria-label="Carregando o portfólio">
+    <div class="intro__badge"><span>LC</span></div>
+    <div class="intro__loading">
+      <span class="mono">Carregando</span>
+      <svg class="intro__spin" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke="rgba(255,255,255,0.14)"></circle><path d="M12 3a9 9 0 0 1 9 9" stroke="#ffb03a"></path></svg>
+    </div>
+  </div>
+
+  <div class="sky par-sky" aria-hidden="true">
+    <div class="sky__grad"></div>
+    <div class="sky__stars"></div>
+    <div class="cloud cloud--1"></div>
+    <div class="cloud cloud--2"></div>
+    <div class="cloud cloud--3"></div>
+    <div class="sun"></div>
+    <div class="skyline">
+      <span style="flex: 0 0 3%; height: 46px"></span>
+      <span style="flex: 0 0 2%; height: 86px"></span>
+      <span style="flex: 0 0 4%; height: 62px"></span>
+      <span style="flex: 0 0 1.5%; height: 112px"></span>
+      <span style="flex: 0 0 3%; height: 74px"></span>
+      <span style="flex: 0 0 2%; height: 40px"></span>
+      <span style="flex: 0 0 2.5%; height: 96px"></span>
+      <span class="gap"></span>
+      <span style="flex: 0 0 2%; height: 54px"></span>
+      <span style="flex: 0 0 3%; height: 100px"></span>
+      <span style="flex: 0 0 1.5%; height: 120px"></span>
+      <span style="flex: 0 0 3.5%; height: 70px"></span>
+      <span style="flex: 0 0 2%; height: 90px"></span>
+      <span style="flex: 0 0 3%; height: 48px"></span>
+    </div>
+    <div class="sea">
+      <div class="sea__shimmer"></div>
+      <div class="sea__glint"></div>
+      <div class="sea__fade"></div>
+    </div>
+  </div>
+
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <symbol id="palm" viewBox="0 0 320 620">
+      <g fill="#16041f"><path d="M150 620 C 158 480, 156 340, 170 190 L 184 192 C 172 340, 174 480, 176 620 Z"></path><path d="M177 182 C 230 140, 290 160, 312 236 C 276 192, 232 182, 177 190 Z"></path><path d="M177 182 C 214 110, 272 94, 306 118 C 258 114, 218 132, 179 188 Z"></path><path d="M177 182 C 172 112, 194 58, 238 36 C 210 80, 194 124, 183 186 Z"></path><path d="M177 182 C 130 112, 78 96, 34 116 C 86 112, 128 132, 173 188 Z"></path><path d="M177 182 C 120 152, 58 166, 24 244 C 66 192, 118 182, 173 190 Z"></path><path d="M177 182 C 108 180, 64 226, 64 310 C 90 240, 128 204, 175 192 Z"></path><path d="M179 182 C 246 186, 282 238, 276 318 C 256 246, 220 208, 181 192 Z"></path><circle cx="170" cy="196" r="9"></circle><circle cx="186" cy="198" r="8"></circle><circle cx="178" cy="206" r="8"></circle></g>
+    </symbol>
+  </svg>
+  <div class="palm palm--left par-palm" aria-hidden="true">
+    <svg viewBox="0 0 320 620"><use href="#palm"></use></svg>
+  </div>
+  <div class="palm palm--right par-palm" aria-hidden="true">
+    <div class="flip"><svg viewBox="0 0 320 620"><use href="#palm"></use></svg></div>
+  </div>
+  <svg class="grain" aria-hidden="true"><filter id="grainM"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#grainM)"></rect></svg>
+  <div class="hero-scrim" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a href="#topo" class="brand">
+      <span class="brand__mark"><span class="display">LC</span></span>
+      <span class="mono brand__name">Lucas Carvalho</span>
+    </a>
+    <nav aria-label="Seções" class="mono site-nav">
+      <a href="#perfil">Perfil</a>
+      <a href="#arsenal">Arsenal</a>
+      <a href="#missoes">Missões</a>
+      <a href="#campanha">Campanha</a>
+      <a href="#conquistas">Conquistas</a>
+    </nav>
+    <a href="#contato" class="btn btn-ghost btn-sm desk-only">Entrar no lobby</a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-panel">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="hero__body">
+    <div class="hero__copy">
+      <p class="mono hero__eyebrow rise"><span class="diamond"></span>Player 01 · Selecionado</p>
+      <h1 class="display hero__title rise d1"><span>Lucas</span><span>Carvalho</span></h1>
+      <p class="hero__lead rise d2">Desenvolvedor de software com experiência em liderança técnica. Transformo requisitos em produtos Web e Mobile — e sei conduzir o squad até a linha de chegada.</p>
+      <div class="hero__ctas rise d3">
+        <a href="#perfil" class="btn btn-primary">Press start<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg></a>
+        <a href="#missoes" class="btn btn-ghost">Ver missões</a>
+      </div>
+    </div>
+
+    <aside class="hud-panel rise d2" aria-label="Status do jogador">
+      <span class="corner corner--tl" aria-hidden="true"></span>
+      <span class="corner corner--tr" aria-hidden="true"></span>
+      <span class="corner corner--bl" aria-hidden="true"></span>
+      <span class="corner corner--br" aria-hidden="true"></span>
+      <p class="mono hud-panel__title">Status do jogador</p>
+      <div class="hud-field">
+        <span class="mono label">Classe</span>
+        <span class="display big">Dev de Software</span>
+      </div>
+      <div class="hud-field">
+        <span class="mono label">Especialização</span>
+        <span class="val">Full Stack · Web &amp; Mobile</span>
+      </div>
+      <div class="xp">
+        <div class="mono xp__labels"><span>XP</span><span>Próximo nível</span></div>
+        <div class="xp__bar" role="progressbar" aria-label="Experiência até o próximo nível" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"><div class="xp__fill"></div></div>
+      </div>
+    </aside>
+  </div>
+
+  <p class="mono hero__scroll blink">Role para iniciar a campanha</p>
+</section>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker">
+  <div class="ticker__track" id="ticker"></div>
+</div>
+
+<main>
+
+<!-- ============ 01 PERFIL ============ -->
+<section id="perfil" class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__titles">
+        <p class="mono section-head__kicker">01 / Perfil do jogador</p>
+        <h2 class="display">Seleção de personagem</h2>
+      </div>
+      <p class="section-head__desc">Atributos, classe e a lore por trás de quem escreve o código.</p>
+    </div>
+
+    <div class="profile">
+      <figure class="portrait">
+        <span class="bracket bracket--tl" aria-hidden="true"></span>
+        <span class="bracket bracket--tr" aria-hidden="true"></span>
+        <span class="bracket bracket--bl" aria-hidden="true"></span>
+        <span class="bracket bracket--br" aria-hidden="true"></span>
+        <div class="portrait__glow" aria-hidden="true"></div>
+        <div class="portrait__ring">
+          <div class="portrait__inner">
+            <img src="assets/img/lucas.png" alt="Foto de Lucas Carvalho dos Santos" width="720" height="720" loading="lazy">
+          </div>
+          <span class="mono portrait__tag">P1</span>
+        </div>
+        <figcaption>
+          <span class="display">Lucas Carvalho dos Santos</span>
+          <span class="mono">Player 01 · ID LCDS</span>
+        </figcaption>
+      </figure>
+
+      <div class="profile__info">
+        <dl class="attrs">
+          <div class="attr attr--hot"><dt class="mono">Classe</dt><dd>Desenvolvedor de Software</dd></div>
+          <div class="attr attr--hot"><dt class="mono">Especialização</dt><dd>Full Stack · Web &amp; Mobile</dd></div>
+          <div class="attr attr--hot"><dt class="mono">Última patente</dt><dd>Tech Lead</dd></div>
+          <div class="attr"><dt class="mono">Base</dt><dd>Curitiba, PR</dd></div>
+          <div class="attr"><dt class="mono">Plataformas off-duty</dt><dd>PS5 · PC</dd></div>
+          <div class="attr"><dt class="mono">Modo favorito</dt><dd>Co-op, sempre</dd></div>
+        </dl>
+
+        <div class="block">
+          <p class="mono block__label">Lore</p>
+          <p class="lore">Sou desenvolvedor de software com experiência em aplicações Web e Mobile, atuando em todo o ciclo: da análise de requisitos e definição da solução técnica até a implementação, o code review e a entrega.</p>
+          <p class="lore">Na minha última posição, atuei como Tech Lead: conciliava código hands-on com liderança técnica — organizava demandas, orientava desenvolvedores, revisava código e acompanhava entregas em times multidisciplinares. Hoje, como dev, sigo na liderança técnica dos projetos em que atuo, sempre atrás de soluções escaláveis e alinhadas ao negócio.</p>
+        </div>
+
+        <blockquote class="quote">
+          <span class="display quote__mark" aria-hidden="true">“</span>
+          <p>Software vai além de escrever código: é entender o problema, decidir bem e construir algo que gere resultado real para pessoas e negócios.</p>
+        </blockquote>
+
+        <div class="block">
+          <p class="mono block__label">Perks ativos</p>
+          <ul class="mono perks">
+            <li>Análise de requisitos</li>
+            <li>Arquitetura de soluções</li>
+            <li>Code review</li>
+            <li>Mentoria</li>
+            <li>Gestão de entregas</li>
+            <li>Visão de negócio</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 ARSENAL ============ -->
+<section id="arsenal" class="section section--alt section--striped">
+  <div class="container">
+    <div class="section-head section-head--tight">
+      <div class="section-head__titles">
+        <p class="mono section-head__kicker">02 / Arsenal</p>
+        <h2 class="display">Loadout técnico</h2>
+      </div>
+      <p class="section-head__desc">Escolha uma categoria para ver o que está equipado. Atalho: teclas 1–5.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Categorias do arsenal" id="arsenal-tabs"></div>
+
+    <div class="loadout" role="tabpanel" id="arsenal-panel" tabindex="0">
+      <div class="cat-card">
+        <div class="hex cat-card__hex"><span class="display" id="cat-code">BE</span></div>
+        <h3 class="display" id="cat-name">Back-end</h3>
+        <p class="cat-card__desc" id="cat-desc">A base de tudo: regras de negócio, APIs e dados.</p>
+        <p class="mono cat-card__count" id="cat-count">4 itens equipados</p>
+      </div>
+      <div class="slots" id="arsenal-slots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 MISSOES ============ -->
+<section id="missoes" class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__titles">
+        <p class="mono section-head__kicker">03 / Missões</p>
+        <h2 class="display">Registro de missões</h2>
+      </div>
+      <p class="section-head__desc">Projetos que passaram pelo meu controle — do briefing ao deploy.</p>
+    </div>
+
+    <article class="mission">
+      <div class="mission__map">
+        <svg viewBox="0 0 400 300" role="img" aria-label="Mini-mapa ilustrativo com rota de entrega" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="300" fill="#140d26"></rect>
+          <g fill="#21173b">
+            <rect x="20" y="20" width="90" height="60" rx="4"></rect>
+            <rect x="130" y="20" width="110" height="60" rx="4"></rect>
+            <rect x="260" y="20" width="120" height="60" rx="4"></rect>
+            <rect x="20" y="100" width="90" height="80" rx="4"></rect>
+            <rect x="130" y="100" width="50" height="80" rx="4"></rect>
+            <rect x="200" y="100" width="180" height="80" rx="4"></rect>
+            <rect x="20" y="200" width="80" height="80" rx="4"></rect>
+            <rect x="130" y="200" width="150" height="80" rx="4"></rect>
+            <rect x="300" y="200" width="80" height="80" rx="4"></rect>
+          </g>
+          <path class="route" d="M115 268 V190 H190 V90 H250 V30" fill="none" stroke="#ffb03a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"></path>
+          <rect x="103" y="256" width="24" height="24" rx="3" fill="#ffb03a"></rect>
+          <circle class="ping" cx="250" cy="30" r="10" fill="#ff3d7f"></circle>
+          <circle cx="250" cy="30" r="10" fill="#ff3d7f"></circle>
+          <circle cx="250" cy="30" r="4" fill="#fff6ee"></circle>
+          <circle cx="290" cy="240" r="7" fill="none" stroke="#ff7aa8" stroke-width="2"></circle>
+          <circle cx="60" cy="190" r="7" fill="none" stroke="#ff7aa8" stroke-width="2"></circle>
+          <circle cx="390" cy="90" r="7" fill="none" stroke="#ff7aa8" stroke-width="2"></circle>
+        </svg>
+        <span class="mono mission__map-tag">Mapa · Rotas de entrega</span>
+      </div>
+      <div class="mission__body">
+        <div class="mono badges">
+          <span class="badge badge--hot">Missão principal</span>
+          <span class="badge badge--outline">Em operação</span>
+        </div>
+        <h3 class="display">Operação Multi-loja</h3>
+        <p class="mission__desc">Uma operação de varejo online com várias lojas, que vende pela internet e entrega com frota própria de motoboys — da vitrine à porta do cliente, tudo rodando em Laravel, Inertia.js e Vue.js numa VPS própria.</p>
+        <p class="mono mission__role">Meu papel · Fundador, CEO &amp; COO — do código à operação</p>
+        <ul class="checklist">
+          <li><span class="check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#14060c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"></path></svg></span>Catálogo de produtos e pedidos</li>
+          <li><span class="check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#14060c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"></path></svg></span>Pagamento via PIX, cartão e dinheiro</li>
+          <li><span class="check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#14060c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"></path></svg></span>Gestão de fornecedores</li>
+          <li><span class="check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#14060c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"></path></svg></span>Rotas de entrega por motoboy</li>
+          <li><span class="check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#14060c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"></path></svg></span>Deploy com Nginx e SSL</li>
+          <li><span class="check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#14060c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"></path></svg></span>Várias lojas, uma infraestrutura</li>
+        </ul>
+        <ul class="mono chips" aria-label="Tecnologias">
+          <li>Laravel</li><li>Inertia.js</li><li>Vue.js</li><li>Nginx</li><li>VPS</li>
+        </ul>
+      </div>
+    </article>
+
+    <aside class="classified" aria-label="Aviso sobre projetos confidenciais">
+      <div class="classified__tape" aria-hidden="true"></div>
+      <div class="classified__lock"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffb03a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></div>
+      <div class="classified__text">
+        <p class="mono block__label">Arquivo restrito</p>
+        <h3 class="display">Missões confidenciais</h3>
+        <p>Os projetos que desenvolvi para empresas privadas não aparecem neste portfólio, por respeito à confidencialidade de clientes e empregadores. Aqui estão apenas projetos próprios.</p>
+      </div>
+      <div class="redacted" aria-hidden="true">
+        <span style="width: 100%"></span>
+        <span style="width: 78%"></span>
+        <span style="width: 92%"></span>
+        <span style="width: 60%"></span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 04 CAMPANHA ============ -->
+<section id="campanha" class="section section--alt">
+  <div class="container">
+    <div class="section-head section-head--flush">
+      <div class="section-head__titles">
+        <p class="mono section-head__kicker">04 / Modo história</p>
+        <h2 class="display">Campanha</h2>
+      </div>
+      <p class="section-head__desc">Os capítulos da carreira até aqui. O próximo ainda está sendo escrito.</p>
+    </div>
+
+    <ol class="timeline" reversed>
+      <li class="chapter chapter--current">
+        <div class="chapter__num">
+          <span class="mono">Capítulo 04</span>
+          <span class="mono here">Você está aqui</span>
+        </div>
+        <div class="chapter__role">
+          <h3 class="display">Desenvolvedor full stack</h3>
+          <span class="mono">RP Info Sistemas · ago 2026 – atual</span>
+        </div>
+        <div class="chapter__desc">
+          <p>De volta à RP Info, agora como full stack: desenvolvimento hands-on somado à liderança técnica dos projetos em que atuo.</p>
+        </div>
+      </li>
+      <li class="chapter">
+        <div class="chapter__num"><span class="mono">Capítulo 03</span></div>
+        <div class="chapter__role">
+          <h3 class="display">Líder técnico</h3>
+          <span class="mono">UEX Tecnologia · dez 2025 – jul 2026</span>
+        </div>
+        <div class="chapter__desc">
+          <p>Entrei como desenvolvedor full stack e, em abril de 2026, assumi a liderança técnica: responsável pela excelência, escalabilidade e sustentabilidade das soluções, em todo o ciclo de desenvolvimento com metodologias ágeis.</p>
+        </div>
+      </li>
+      <li class="chapter">
+        <div class="chapter__num"><span class="mono">Capítulo 02</span></div>
+        <div class="chapter__role">
+          <h3 class="display">Desenvolvedor full stack</h3>
+          <span class="mono">HIPE Innovation Center · jun 2023 – dez 2025</span>
+        </div>
+        <div class="chapter__desc">
+          <p>Dois anos e meio construindo APIs e aplicações full stack: PHP e Laravel no back-end, JavaScript e Vue.js com Inertia.js no front.</p>
+          <ul class="mono chips" aria-label="Tecnologias"><li>PHP</li><li>Laravel</li><li>JavaScript</li><li>Vue.js</li><li>Inertia.js</li></ul>
+        </div>
+      </li>
+      <li class="chapter">
+        <div class="chapter__num"><span class="mono">Capítulo 01</span></div>
+        <div class="chapter__role">
+          <h3 class="display">Programador de sistemas</h3>
+          <span class="mono">RP Info Sistemas · mai 2022 – jun 2023</span>
+        </div>
+        <div class="chapter__desc">
+          <p>Programador web e desenvolvedor de sistemas full stack, com PHP, Laravel, JavaScript e Vue.js com Inertia.js, além de PostgreSQL no banco.</p>
+          <ul class="mono chips" aria-label="Tecnologias"><li>PHP</li><li>Laravel</li><li>JavaScript</li><li>Vue.js</li><li>Inertia.js</li><li>PostgreSQL</li></ul>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 05 CONQUISTAS ============ -->
+<section id="conquistas" class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__titles">
+        <p class="mono section-head__kicker">05 / Troféus</p>
+        <h2 class="display">Conquistas</h2>
+      </div>
+      <p class="section-head__desc">Desbloqueadas ao longo da campanha.</p>
+    </div>
+
+    <ul class="achievements" id="achievements"></ul>
+  </div>
+</section>
+
+<!-- ============ 06 CONTATO ============ -->
+<section id="contato" class="contact">
+  <div class="contact__floor-wrap" aria-hidden="true">
+    <div class="floor"></div>
+    <div class="contact__horizon"></div>
+    <div class="contact__fade"></div>
+  </div>
+  <div class="contact__body">
+    <p class="mono section-head__kicker">06 / Multiplayer</p>
+    <h2 class="display">Pronto pro <span>co-op?</span></h2>
+    <p class="contact__lead">Quer montar um squad, tirar um projeto do papel ou trocar ideia sobre tecnologia? Me chama no lobby.</p>
+    <div class="contact__ctas">
+      <a href="https://br.linkedin.com/in/lucas-carvalho-dos-santos-29316026a" target="_blank" rel="noopener" class="btn btn-primary">LinkedIn<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+      <a href="mailto:santoslucascarvalho11@gmail.com" class="btn btn-ghost btn-email">santoslucascarvalho11@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="menu-panel" id="menu-panel" role="dialog" aria-modal="true" aria-label="Menu de navegação" hidden>
+  <div class="menu-panel__top">
+    <span class="menu-panel__brand">
+      <span class="brand__mark"><span class="display">LC</span></span>
+      <span class="mono">Jogo pausado</span>
+    </span>
+    <button type="button" class="menu-close" id="menu-close" aria-label="Fechar menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f6efe9" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14"></path><path d="M19 5L5 19"></path></svg></button>
+  </div>
+  <nav class="menu-nav" aria-label="Menu">
+    <a href="#perfil" class="pm pm-link" style="animation-delay: .05s"><span class="mono">01</span><span class="display">Perfil</span></a>
+    <a href="#arsenal" class="pm pm-link" style="animation-delay: .1s"><span class="mono">02</span><span class="display">Arsenal</span></a>
+    <a href="#missoes" class="pm pm-link" style="animation-delay: .15s"><span class="mono">03</span><span class="display">Missões</span></a>
+    <a href="#campanha" class="pm pm-link" style="animation-delay: .2s"><span class="mono">04</span><span class="display">Campanha</span></a>
+    <a href="#conquistas" class="pm pm-link" style="animation-delay: .25s"><span class="mono">05</span><span class="display">Conquistas</span></a>
+  </nav>
+  <div class="pm menu-panel__foot" style="animation-delay: .32s">
+    <a href="#contato" class="btn btn-primary">Entrar no lobby</a>
+    <span class="mono">Toque fora? Não. Escolha uma fase.</span>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container mono">
+    <span>© <span id="year">2026</span> Lucas Carvalho dos Santos</span>
+    <span class="saving">Salvando progresso…</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

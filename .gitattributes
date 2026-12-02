@@ -1,0 +1,3 @@
+# Scripts de deploy rodam no Linux: manter LF mesmo commitando do Windows
+*.sh text eol=lf
+*.conf text eol=lf

@@ -1,0 +1,9 @@
+{
+  "name": "lcdev-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfólio de Lucas Carvalho — versão HUD",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
