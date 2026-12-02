@@ -374,10 +374,11 @@
     var stage = document.getElementById('orb-stage');
     var boxStage = document.getElementById('box-stage');
     var box = document.getElementById('box');
+    var lid = document.getElementById('box-lid');
 
     var mx = 0, my = 0, tx = 0, ty = 0, pmx = 0, pmy = 0;
     var orbA = 0, orbB = 0.3;
-    var ang = -28, tilt = -8, drag = null;
+    var ang = -28, tilt = -8, drag = null, shift = 0, isOpen = false;
     var heroVisible = true, orbVisible = false, boxVisible = false;
 
     if (parallaxOn) {
@@ -404,21 +405,42 @@
       orbVisible = boxVisible = true;
     }
 
-    // Arrastar a caixa
+    function boxTransform() {
+      box.style.transform = 'translateX(' + shift.toFixed(1) + 'px) rotateX(' + tilt.toFixed(2) + 'deg) rotateY(' + ang.toFixed(2) + 'deg)';
+    }
+    // Abre/fecha a tampa
+    function setOpen(v) {
+      if (isOpen === v) return;
+      isOpen = v;
+      if (lid) lid.classList.toggle('open', v);
+      boxStage.classList.toggle('is-open', v);
+      if (reduce) { // sem animação: vai direto para a pose final
+        if (v) { ang = Math.round((ang + 14) / 360) * 360 - 14; tilt = -4; shift = 150; } else shift = 0;
+        boxTransform();
+      }
+    }
+
+    // Arrastar gira a caixa; clique/toque (sem arrastar) abre a tampa
     if (boxStage && box) {
       boxStage.addEventListener('pointerdown', function (e) {
         try { boxStage.setPointerCapture(e.pointerId); } catch (err) {}
-        drag = { x: e.clientX, y: e.clientY, a: ang, b: tilt };
+        drag = { x: e.clientX, y: e.clientY, a: ang, b: tilt, moved: 0 };
       });
       boxStage.addEventListener('pointermove', function (e) {
         if (!drag) return;
-        ang = drag.a + (e.clientX - drag.x) * 0.5;
-        tilt = Math.max(-35, Math.min(25, drag.b - (e.clientY - drag.y) * 0.25));
-        if (reduce) box.style.transform = 'rotateX(' + tilt.toFixed(2) + 'deg) rotateY(' + ang.toFixed(2) + 'deg)';
+        var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        drag.moved = Math.max(drag.moved, Math.abs(dx) + Math.abs(dy));
+        if (isOpen) return;
+        ang = drag.a + dx * 0.5;
+        tilt = Math.max(-35, Math.min(25, drag.b - dy * 0.25));
+        if (reduce) boxTransform();
       });
-      var end = function () { drag = null; };
-      boxStage.addEventListener('pointerup', end);
-      boxStage.addEventListener('pointercancel', end);
+      boxStage.addEventListener('pointerup', function () {
+        var d = drag;
+        drag = null;
+        if (d && d.moved < 6) setOpen(!isOpen);
+      });
+      boxStage.addEventListener('pointercancel', function () { drag = null; });
     }
 
     function placeOrbs() {
@@ -466,8 +488,16 @@
         placeOrbs();
       }
       if (box && boxVisible) {
-        if (!drag) ang += 0.2;
-        box.style.transform = 'rotateX(' + tilt.toFixed(2) + 'deg) rotateY(' + ang.toFixed(2) + 'deg)';
+        if (isOpen) { // gira até mostrar a parte de dentro e desliza pro lado
+          var target = Math.round((ang + 14) / 360) * 360 - 14;
+          ang += (target - ang) * 0.08;
+          tilt += (-4 - tilt) * 0.08;
+          shift += (150 - shift) * 0.08;
+        } else {
+          if (!drag) ang += 0.2;
+          shift += (0 - shift) * 0.08;
+        }
+        boxTransform();
       }
       requestAnimationFrame(frame);
     }
@@ -475,8 +505,102 @@
     requestAnimationFrame(frame);
   }
 
+  /* ---------- Easter egg: ↑ ↑ ↓ ↓ ← → ← → B A ---------- */
+  function initCheat() {
+    var U = ['ArrowUp', 'w'], D = ['ArrowDown', 's'], L = ['ArrowLeft', 'a'], R = ['ArrowRight', 'd'];
+    var seq = [U, U, D, D, L, R, L, R, ['b'], ['a']];
+    var step = 0, rain = null, rainTimer = 0;
+    var pad = document.getElementById('pad');
+    var padBtn = document.getElementById('pad-btn');
+    var dotsWrap = document.getElementById('pad-dots');
+    var dots = [];
+    var logoList = Object.keys(logos).map(function (k) { return logos[k]; });
+
+    if (dotsWrap) {
+      for (var i = 0; i < seq.length; i++) dots.push(dotsWrap.appendChild(document.createElement('span')));
+    }
+    function paintDots() {
+      for (var i = 0; i < dots.length; i++) dots[i].classList.toggle('on', i < step);
+    }
+
+    function fire() {
+      clearTimeout(rainTimer);
+      if (rain) rain.remove();
+      closePad(false);
+      var html = '<div class="cheat-flash" aria-hidden="true"></div>';
+      for (var i = 0; i < 46; i++) {
+        var size = 40 + Math.round(Math.random() * 34);
+        var rot = (Math.random() < 0.5 ? -1 : 1) * (180 + Math.random() * 540);
+        html += '<span class="drop" aria-hidden="true" style="left:' + (Math.random() * 96).toFixed(1) + '%;width:' + size + 'px;height:' + size +
+          'px;--d:' + (2.4 + Math.random() * 2.2).toFixed(2) + 's;--dl:' + (Math.random() * 2.6).toFixed(2) + 's;--r:' + rot.toFixed(0) +
+          'deg"><img src="' + logoList[i % logoList.length] + '" alt=""></span>';
+      }
+      html += '<div class="rain__top"><span class="cheat-banner mono">Cheat ativado</span>' +
+        '<span class="display rain__score">Score <span class="score"></span></span></div>' +
+        '<div class="hs"><span class="mono">Novo recorde</span><span class="display hs__title">High score</span>' +
+        '<span class="display hs__name">Lucas Carvalho</span></div>';
+      rain = document.createElement('div');
+      rain.className = 'rain';
+      rain.setAttribute('aria-live', 'polite');
+      rain.innerHTML = html;
+      document.body.appendChild(rain);
+      rainTimer = setTimeout(function () { if (rain) { rain.remove(); rain = null; } }, 7600);
+    }
+
+    function press(k) {
+      if (seq[step].indexOf(k) !== -1) {
+        step++;
+        if (step === seq.length) { step = 0; paintDots(); fire(); return; }
+      } else {
+        step = seq[0].indexOf(k) !== -1 ? 1 : 0;
+      }
+      paintDots();
+    }
+
+    function openPad() {
+      if (!pad) return;
+      step = 0; paintDots();
+      pad.hidden = false;
+      if (padBtn) padBtn.setAttribute('aria-expanded', 'true');
+      var first = pad.querySelector('.pad-key');
+      if (first) first.focus({ preventScroll: true });
+    }
+    function closePad(refocus) {
+      if (!pad || pad.hidden) return;
+      pad.hidden = true;
+      if (padBtn) {
+        padBtn.setAttribute('aria-expanded', 'false');
+        if (refocus) padBtn.focus({ preventScroll: true });
+      }
+    }
+
+    if (padBtn) padBtn.addEventListener('click', function () { if (pad && pad.hidden) openPad(); else closePad(true); });
+    var closeBtn = document.getElementById('pad-close');
+    if (closeBtn) closeBtn.addEventListener('click', function () { closePad(true); });
+    if (pad) {
+      pad.addEventListener('click', function (ev) {
+        var b = ev.target.closest('[data-k]');
+        if (b) press(b.getAttribute('data-k'));
+      });
+    }
+
+    document.addEventListener('keydown', function (ev) {
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      var root = document.documentElement.classList;
+      if (root.contains('is-loading') || root.contains('menu-open')) return;
+      if (ev.key === 'Escape' && pad && !pad.hidden) { closePad(true); return; }
+      var t = ev.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      // No controle aberto, Enter/Espaço apertam o botão em foco: não conta a tecla duas vezes
+      if (t && t.closest && t.closest('#pad') && (ev.key === 'Enter' || ev.key === ' ')) return;
+      var k = ev.key && ev.key.length === 1 ? ev.key.toLowerCase() : ev.key;
+      press(k);
+    });
+  }
+
   initIntro();
   initMenu();
+  initCheat();
   buildCity();
   initMotion(buildOrb());
   buildTicker();

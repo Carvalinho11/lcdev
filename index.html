@@ -301,14 +301,25 @@
         <p class="mono section-head__kicker">04 / Edição de colecionador</p>
         <h2 class="display">A caixa <span class="hl">do jogo</span></h2>
       </div>
-      <p class="section-head__desc">Arraste para girar. Frente, lombada e verso: tudo o que vem no pacote quando você me chama pro time.</p>
+      <p class="section-head__desc">Tudo o que vem no pacote quando você me chama pro time. Dá uma olhada por dentro.<span class="only-pointer"> Arraste para girar, clique para abrir.</span></p>
     </div>
     <div class="box-wrap">
       <div class="box-stage" id="box-stage">
         <div class="box-shadow" aria-hidden="true"></div>
         <div class="box-scale">
           <div class="box" id="box">
-            <!-- Frente -->
+            <!-- Bandeja (dentro da caixa) -->
+            <div class="face face--tray" aria-hidden="true">
+              <div class="tray__notch tray__notch--top"></div>
+              <div class="tray__notch tray__notch--bottom"></div>
+              <div class="tray__ring">
+                <div class="hub"><div class="hub__hole"></div></div>
+                <span class="display tray__title">Sem disco</span>
+                <span class="script tray__sub">só o código</span>
+              </div>
+            </div>
+            <!-- Tampa (abre): frente + parte de dentro -->
+            <div class="lid" id="box-lid">
             <div class="face face--front" role="img" aria-label="Capa da caixa: Lucas Carvalho, Desenvolvedor full stack, Edição 2026. Adesivo: sem disco, só o código">
               <div class="front__top">
                 <span class="front__logo"><span class="display">LC</span></span>
@@ -328,6 +339,21 @@
                 <div class="front__meta">
                   <span class="front__rating"><span class="display rating">L</span><span class="mono">Livre para<br>todos os times</span></span>
                   <span class="mono front__genre">Full stack</span>
+                </div>
+              </div>
+            </div>
+              <div class="face face--inner">
+                <span class="mono inner__kicker">// código-fonte do jogador</span>
+                <span class="display inner__title">Você abriu <span class="hl-amber">a caixa.</span></span>
+                <pre class="egg-code"><span class="k">const</span> lucas = <span class="k">new</span> <span class="c">Dev</span>({
+  stack: [<span class="s">'PHP'</span>, <span class="s">'Laravel'</span>, <span class="s">'Vue.js'</span>],
+  extra: <span class="s">'liderança técnica'</span>,
+  base: <span class="s">'Curitiba, PR'</span>,
+  cafe: <span class="n">Infinity</span>,
+});</pre>
+                <div class="cheat-hint">
+                  <span class="mono">Cheat code</span>
+                  <span class="display">↑ ↑ ↓ ↓ ← → ← → B A</span>
                 </div>
               </div>
             </div>
@@ -564,9 +590,38 @@
 <footer class="site-footer">
   <div class="container mono">
     <span>© <span id="year">2026</span> Lucas Carvalho dos Santos</span>
-    <span class="saving">Salvando progresso…</span>
+    <span class="footer__right">
+      <span class="saving">Salvando progresso…</span>
+      <button type="button" class="pad-btn" id="pad-btn" aria-label="Abrir controle" aria-expanded="false" aria-controls="pad"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9b8dc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4"></path><circle cx="15.5" cy="12" r="1"></circle><circle cx="18" cy="10" r="1"></circle><path d="M17.3 5H6.7a4 4 0 0 0-3.9 3.2L1.6 15a3 3 0 0 0 5.3 2.4L8.5 15h7l1.6 2.4a3 3 0 0 0 5.3-2.4l-1.2-6.8A4 4 0 0 0 17.3 5z"></path></svg></button>
+    </span>
   </div>
 </footer>
+
+<!-- Controle (easter egg: Konami code) -->
+<div class="pad" id="pad" role="dialog" aria-label="Controle" hidden>
+  <div class="pad__head">
+    <span class="mono">Player 2 · digite o código</span>
+    <button type="button" class="pad__close" id="pad-close" aria-label="Fechar controle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f6efe9" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14"></path><path d="M19 5L5 19"></path></svg></button>
+  </div>
+  <div class="pad__dots" id="pad-dots" aria-hidden="true"></div>
+  <div class="pad__body">
+    <div class="pad__dpad">
+      <span></span>
+      <button type="button" class="pad-key" data-k="ArrowUp" aria-label="Cima">↑</button>
+      <span></span>
+      <button type="button" class="pad-key" data-k="ArrowLeft" aria-label="Esquerda">←</button>
+      <span class="pad__mid"></span>
+      <button type="button" class="pad-key" data-k="ArrowRight" aria-label="Direita">→</button>
+      <span></span>
+      <button type="button" class="pad-key" data-k="ArrowDown" aria-label="Baixo">↓</button>
+      <span></span>
+    </div>
+    <div class="pad__ab">
+      <button type="button" class="pad-key round" data-k="b" aria-label="Botão B">B</button>
+      <button type="button" class="pad-key round a" data-k="a" aria-label="Botão A">A</button>
+    </div>
+  </div>
+</div>
 
 <script src="js/main.js"></script>
 </body>
